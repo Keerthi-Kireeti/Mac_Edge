@@ -1,0 +1,7 @@
+VCD info: dumpfile simulation/phase4_integrated_pipeline.vcd opened for output.
+FILTER1 ref_sum=14112 stream_sum=14112
+FILTER2 ref_sum=28224 stream_sum=28224
+STREAM_CYCLES=5676
+FEATURE_DONE=1 CONV_DONE=1
+FULL EDGE AI STREAM PIPELINE TEST PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_full_edge_ai_stream.v:186: $finish called at 56800000 (1ps)

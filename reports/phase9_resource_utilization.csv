@@ -1,0 +1,14 @@
+metric,value,unit,status,notes
+SB_LUT4,5722,cells,synthesized,Yosys synth_ice40
+SB_CARRY,662,cells,synthesized,Yosys synth_ice40
+Flip-flops,920,bits,synthesized,Sum of SB_DFF variants
+SB_RAM40_4K,33,blocks,synthesized,135168 nominal bits
+Packed ICESTORM_LC,6856,cells,placement_failed,nextpnr pack estimate
+LC capacity,7680,cells,target,iCE40 HX8K
+LC utilization,89.271,percent,within_capacity,Nextpnr estimate
+Top I/O bits,20,bits,synthesized,20 of 206 available
+Clock request,12,MHz,not_evaluated,No routed clock if placement fails
+Maximum frequency,,MHz,unavailable,nextpnr timing analysis
+Critical path,,ns,unavailable,nextpnr timing analysis
+Latency,82657,cycles,RTL_simulation,Current passing full-top RTL regression; input transfer excluded
+Throughput,1/82657,images_per_cycle,RTL_simulation,One image per transaction; no clock frequency applied

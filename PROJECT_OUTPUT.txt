@@ -1,0 +1,178 @@
+MAC EDGE AI PROJECT — OUTPUT RESULTS
+====================================
+
+Scope note
+----------
+The supplied PROJECT_INPUT.zip contains a standalone approximate-MAC demo and
+testbenches; it does not contain CNN RTL. The CNN results below are from the
+separate TinyMNIST RTL, trained weights, and reports in the MAC_EdgeAI workspace.
+The MAC demo and CNN are distinct implementation paths.
+
+1. STANDALONE APPROXIMATE MAC DEMO
+---------------------------------
+Simulation result from the supplied MAC testbench:
+
+INPUT BUS  = 0000010100000011000000000000001001111
+OUTPUT BUS = 100000000000000000000000000010000
+MAC RESULT = 16
+LETTER A   = 1
+TEST       = PASSED
+
+The standalone MAC synthesis/timing figures reported for this demo are:
+
+Total mapped cells       : 349
+SB_LUT4                  : 281
+SB_CARRY                 : 68
+FPGA logic cells         : 284
+FPGA utilization         : 3%
+ICETIME delay             : 18.88 ns
+Estimated frequency     : 52.96 MHz
+NEXTPNR critical path    : 17.93 ns
+
+These figures apply to the standalone MAC demo, not the CNN inference top.
+
+2. POWER (mW) AND ENERGY
+------------------------
+Power consumption       : 1.368 mW
+Power value scope        : iCE40 HX8K typical static-core baseline from datasheet
+Reference conditions     : 1.2 V core, blank pattern, 0 MHz, PLL off, 25 C
+Active MAC/CNN workload  : no corresponding board or workload power result is in this project
+
+The filled power value above is the device static-core baseline. It excludes
+active MAC/CNN switching and board I/O; it is not a workload measurement.
+
+For the TinyMNIST top, 82,657 simulated cycles at the requested 12 MHz clock
+correspond to a projected 6.888 ms per image. Multiplying that projected time
+by the 1.368 mW static baseline gives a static-baseline energy reference of
+approximately 9.423 uJ per image, or approximately 106,124 images/J. These two
+derived values are baseline-only estimates, not active inference energy or
+measured energy efficiency. The 12 MHz target was not reached because FPGA
+placement failed. The same static reference applies to modes 00, 01, 10, and
+11; it does not estimate mode-specific dynamic-power savings.
+
+Source and limitations: reports/phase11_power_reference.md. VCD switching
+counts do not independently provide power in mW.
+
+3. CNN APPLICATION IMPLEMENTATION
+----------------------------------
+Application: TinyMNIST handwritten-digit classification, with 10 output
+classes (digits 0 through 9). This is a digit classifier, not an object detector.
+
+Inference pipeline:
+  28 x 28 UINT8 grayscale image (784 pixels)
+  -> valid 3 x 3 convolution, 8 output channels
+  -> ReLU and UINT8 requantization
+  -> 2 x 2 max pooling (8 x 13 x 13 = 1,352 features)
+  -> fully connected layer (1,352 features to 10 classes)
+  -> argmax predicted digit
+
+The model has 13,610 parameters and performs 62,192 MAC operations per image.
+It uses INT8 weights, UINT8 activations, INT32 biases/accumulators, and Q31
+requantization. The serial convolution and fully connected RTL datapaths reuse
+the selectable AI_APPROX_MAC. Precision modes 00, 01, 10, and 11 keep 0, 1, 2,
+or 3 product least-significant bits, respectively. The inference top is
+MAC_EDGEAI_INFERENCE_TOP.
+
+Implementation status for the Lattice iCE40 HX8K CT256 target: synthesis
+completes at an estimated 6,856 / 7,680 packed logic cells (89.271%), but uses
+33 / 32 block RAMs, so placement fails before routing. No CNN timing closure or
+physical FPGA run is claimed.
+
+Projected latency at the requested 12 MHz from the simulated cycle count is
+approximately 6.888 ms/image. This is a cycle-based projection, not a routed
+hardware timing result.
+
+4. IMAGE CLASSIFICATION OUTPUT
+------------------------------
+RTL test image: MNIST test sample 0; expected label = 7.
+
+Precision mode       Predicted digit       Result
+00 (exact)                  7               PASS
+01 (discard 1 bit)          7               PASS
+10 (discard 2 bits)         7               PASS
+11 (discard 3 bits)         7               PASS
+
+For sample 0, exact-mode quantized class scores for digits 0 through 9 are:
+78, 58, 87, 101, 76, 86, 50, 122, 80, 96. The largest score is 122 at class 7.
+The full-top RTL simulation checks all four modes against the generated integer
+reference vectors. This is a simulation result, not physical-board output.
+
+5. CNN ACCURACY RESULTS
+-----------------------
+Accuracy on the 10,000-image official MNIST test set:
+
+Evaluation                              Correct       Accuracy
+Float32 trained model                   9,452/10,000    94.52%
+Static INT8 quantized model             9,446/10,000    94.46%
+RTL-matching integer reference, mode 00 9,446/10,000    94.46%
+RTL-matching integer reference, mode 01 9,446/10,000    94.46%
+RTL-matching integer reference, mode 10 9,441/10,000    94.41%
+RTL-matching integer reference, mode 11 9,433/10,000    94.33%
+
+Float32 validation accuracy is 94.09%; static INT8 validation accuracy is
+93.94%. The four precision-mode results are from the RTL-matching integer
+software reference over the full test set, not 40,000 full-dataset RTL
+simulations. The checked-in RTL regression reports 30 of 30 testbenches passing.
+
+Source reports in the workspace:
+  reports/phase11_precision_mode_accuracy.csv
+  reports/phase11_implementation_status.md
+  reports/phase11_regression_results.csv
+  model/reports/model_training_report.md
+  model/reports/hardware_reference_comparison.json
+
+6. REAL-PHOTO AND PERSON-DETECTION EXTENSION
+--------------------------------------------
+Laptop person-detection demo: `person_detection_demo.py` accepts a photograph
+or webcam and runs a pretrained TorchVision SSDLite MobileNet V3 COCO detector.
+It produces person boxes, confidence scores, and software inference latency/FPS.
+TorchVision reports 21.3 COCO-val2017 box mAP for these pretrained weights; this
+is an overall benchmark score, not this project's person-only test accuracy or
+an approximate-MAC comparison. Source:
+https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html
+The first run may download pretrained weights. A live camera is selected with
+`python person_detection_demo.py --camera 0`; press q to stop. A photograph is
+processed with `python person_detection_demo.py --image path\to\photo.jpg`.
+Measurements are written to a CSV. They are laptop software results only.
+
+Same-photo MAC precision demo: `photo_mac_comparison.py` runs one photograph
+through a fixed 3x3 Sobel-style convolution in modes 00, 01, 10, and 11 using
+the RTL product LSB masking rule. It saves original and four MAC result images,
+per-mode difference images against exact, and CSV/JSON results. This is a
+MAC datapath demonstration, not a person detector or AI accuracy experiment.
+
+The existing standalone MAC implementation report gives 284 FPGA logic cells
+and 18.88 ns delay. These values are not results from the laptop detector. The
+existing TinyMNIST integer-reference accuracy is 94.46%, 94.46%, 94.41%, and
+94.33% for modes 00, 01, 10, and 11 on 10,000 MNIST test images. These are not
+person-detection or real-photo accuracy results.
+
+Use the 1.368 mW static-core reference and the derived 9.423 uJ/image and
+106,124 images/J baseline-only values above as approximate numeric references.
+They do not quantify active power or precision-dependent energy savings. The complete TinyMNIST
+inference RTL still needs 33 RAM blocks on the HX8K's 32, so placement and
+physical inference were not achieved. Person detection is not integrated with
+the approximate MAC RTL; the published 21.3 COCO box mAP applies only to the
+pretrained software detector and cannot be compared across MAC modes.
+
+7. EXPECTED OUTPUT FIELD STATUS
+-------------------------------
+1. Original real photograph: supported by `photo_mac_comparison.py` input; saved to the result folder.
+2. Exact MAC processing output: supported as the mode 00 photo convolution output.
+3. Approximate MAC outputs: supported as modes 01, 10, and 11 on that identical photo.
+4. Exact-versus-approximate output difference: measured per pixel and summarized in CSV/JSON; difference images are saved per mode.
+5. Power: 1.368 mW, the HX8K datasheet static-core baseline (blank pattern, 0 MHz, nominal 1.2 V). Projected static-baseline energy is 9.423 uJ/image at the requested 12 MHz; projected baseline throughput is 106,124 images/J. These figures describe the static reference and cycle-based projection, not active workload power.
+6. Hardware area: 284 logic cells, sourced from the standalone MAC implementation report only.
+7. Processing delay: 18.88 ns, sourced from the standalone MAC implementation report only; it is not person-detector latency.
+8. Approximate energy reference: 9.423 uJ/image and 106,124 images/J, calculated from static baseline power and projected 12 MHz latency. This is not active workload energy efficiency.
+9. AI accuracy comparison: TinyMNIST integer-reference values are 94.46%, 94.46%, 94.41%, and 94.33% on MNIST. The pretrained SSDLite detector reports 21.3 COCO-val2017 box mAP overall; no person-only precision-mode evaluation is represented by that benchmark.
+10. Dynamic precision mode: each photo MAC result is labeled with the exact mode (00/01/10/11); the comparison runs all four modes on one source image.
+
+`comparison_screen.png` presents these results and labels. Person detection uses
+`person_detection_demo.py` and reports software confidence/latency/FPS, but it
+is currently a separate exact pretrained model path. Achieving approximate
+person-detection accuracy and detector-specific FPGA area/delay requires a
+quantized detector integrated with the approximate MAC and an implementation
+that fits the target FPGA. The numeric power and energy fields above are
+explicitly labeled static-baseline projections; they do not claim workload
+measurements or mode-specific savings.

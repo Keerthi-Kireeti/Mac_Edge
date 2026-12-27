@@ -1,0 +1,9 @@
+VCD info: dumpfile simulation/image_convolution.vcd opened for output.
+-----------------------------------
+WINDOWS PROCESSED = 196
+FIRST FEATURE MAP VALUE = 0
+LAST FEATURE MAP VALUE = 990
+FULL IMAGE CONVOLUTION PASSED
+TOTAL ERRORS = 0
+-----------------------------------
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_image_conv_controller.v:97: $finish called at 27516000 (1ps)

@@ -1,0 +1,3 @@
+PHASE2 RANDOMIZED TESTS COMPLETE: transactions=11 errors=0
+PHASE2 TEST PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\phase2_randomized_tb.v:325: $finish called at 19570000 (1ps)

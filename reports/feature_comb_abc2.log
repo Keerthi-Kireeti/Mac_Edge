@@ -1,0 +1,211 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Running command `read_verilog rtl/feature_extraction.v rtl/feature_comb_top.v; hierarchy -check -top FEATURE_COMB_TOP; synth_ice40 -abc2 -top FEATURE_COMB_TOP; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/feature_extraction.v
+Parsing Verilog input from `rtl/feature_extraction.v' to AST representation.
+Generating RTLIL representation for module `\FEATURE_EXTRACTION'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/feature_comb_top.v
+Parsing Verilog input from `rtl/feature_comb_top.v' to AST representation.
+Generating RTLIL representation for module `\FEATURE_COMB_TOP'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \FEATURE_COMB_TOP
+Used module:     \FEATURE_EXTRACTION
+
+3.2. Analyzing design hierarchy..
+Top module:  \FEATURE_COMB_TOP
+Used module:     \FEATURE_EXTRACTION
+Removed 0 unused modules.
+
+Syntax error in command `synth_ice40 -abc2 -top FEATURE_COMB_TOP':
+
+    synth_ice40 [options]
+
+This command runs synthesis for iCE40 FPGAs.
+
+    -device < hx | lp | u >
+        optimise timing for the specified device. default: hx
+        (irrelevant if -noabc)
+
+    -top <module>
+        use the specified module as top module
+
+    -blif <file>
+        write the design to the specified BLIF file. writing of an output file
+        is omitted if this parameter is not specified.
+
+    -edif <file>
+        write the design to the specified EDIF file. writing of an output file
+        is omitted if this parameter is not specified.
+
+    -json <file>
+        write the design to the specified JSON file. writing of an output file
+        is omitted if this parameter is not specified.
+
+    -run <from_label>:<to_label>
+        only run the commands between the labels (see below). an empty
+        from label is synonymous to 'begin', and empty to label is
+        synonymous to the end of the command list.
+
+    -noflatten
+        do not flatten design before synthesis
+
+    -dff
+        run 'abc9' with -dff option
+
+    -nocarry
+        do not use SB_CARRY cells in output netlist
+
+    -nodffe
+        do not use SB_DFFE* cells in output netlist
+
+    -dffe_min_ce_use <min_ce_use>
+        do not use SB_DFFE* cells if the resulting CE line would go to less
+        than min_ce_use SB_DFFE* in output netlist
+
+    -nobram
+        do not use SB_RAM40_4K* cells in output netlist
+
+    -spram
+        enable automatic inference of SB_SPRAM256KA
+
+    -dsp
+        use iCE40 UltraPlus DSP cells for large arithmetic
+
+    -noabc
+        use built-in Yosys LUT techmapping instead of abc9
+
+    -vpr
+        generate an output netlist (and BLIF file) suitable for VPR
+        (this feature is experimental and incomplete)
+
+    -no-rw-check
+        marks all recognized read ports as "return don't-care value on
+        read/write collision" (same result as setting the no_rw_check
+        attribute on all memories).
+
+    -latches <info|warn|error>
+        select the behaviour for latches that cannot be mapped to a
+        dedicated hardware primitive and are implemented using LUTs
+        instead. 'error' (the default) aborts synthesis, 'warn' only
+        prints a warning, and 'info' permits them with an info-level message.
+        Latches explicitly requested with 'always_latch' are always permitted.
+
+
+The following commands are executed by this synthesis command:
+
+    begin:
+        read_verilog -D ICE40_HX -lib -specify -DTIMING=1 +/ice40/cells_sim.v
+        hierarchy -check -top <top>
+        proc -latches error
+
+    flatten:    (unless -noflatten)
+        check
+        flatten
+        tribuf -logic
+        deminout
+
+    coarse:
+        opt_expr
+        check
+        opt_clean
+        opt -nodffe -nosdff
+        fsm
+        opt
+        wreduce
+        peepopt
+        opt_clean
+        share
+        techmap -map +/cmp2lut.v -D LUT_WIDTH=4
+        opt_expr
+        opt_clean
+        memory_dff [-no-rw-check]
+        alumacc -macc-only                (if -dsp)
+        maccmap -unmap                    (if -dsp)
+        opt_clean                         (if -dsp)
+        wreduce t:$mul
+        techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16    (if -dsp)
+        select a:mul2dsp                  (if -dsp)
+        setattr -unset mul2dsp            (if -dsp)
+        opt_expr -fine                    (if -dsp)
+        wreduce                           (if -dsp)
+        select -clear                     (if -dsp)
+        ice40_dsp                         (if -dsp)
+        chtype -set $mul t:$__soft_mul    (if -dsp)
+        alumacc
+        opt
+        memory -nomap [-no-rw-check]
+        opt_clean
+
+    map_ram:
+        memory_libmap -lib +/ice40/brams.txt -lib +/ice40/spram.txt [-no-auto-huge] [-no-auto-block]    (-no-auto-huge unless -spram, -no-auto-block if -nobram)
+        techmap -map +/ice40/brams_map.v -map +/ice40/spram_map.v
+        ice40_braminit
+
+    map_ffram:
+        opt -fast -mux_undef -undriven -fine
+        memory_map
+        opt -undriven -fine
+
+    map_gates:
+        ice40_wrapcarry
+        techmap -map +/techmap.v -map +/ice40/arith_map.v
+        opt -fast
+        ice40_opt
+
+    map_ffs:
+        dfflegalize -cell $_DFF_?_ 0 -cell $_DFFE_?P_ 0 -cell $_DFF_?P?_ 0 -cell $_DFFE_?P?P_ 0 -cell $_SDFF_?P?_ 0 -cell $_SDFFCE_?P?P_ 0 -cell $_DLATCH_?_ x -mince -1
+        techmap -map +/ice40/ff_map.v
+        opt_expr -mux_undef
+        simplemap
+        ice40_opt -full
+
+    map_luts:
+        check -latchonly -assert    (only if -latches error, the default)
+        techmap -map +/ice40/latches_map.v
+        simplemap                                   (if -noabc)
+        techmap -map +/gate2lut.v -D LUT_WIDTH=4    (only if -noabc)
+        read_verilog -D ICE40_HX -icells -lib -specify -DTIMING=1 +/ice40/abc9_model.v
+        abc9  -W 250
+        ice40_wrapcarry -unwrap
+        techmap -map +/ice40/ff_map.v
+        clean
+        opt_lut -tech ice40
+
+    map_cells:
+        techmap -map +/ice40/cells_map.v    (skip if -vpr)
+        clean
+
+    check:
+        autoname
+        hierarchy -check
+        stat
+        check -noinit
+        blackbox =A:whitebox
+
+    blif:
+        opt_clean -purge                                     (vpr mode)
+        write_blif -attr -cname -conn -param <file-name>     (vpr mode)
+        write_blif -gates -attr -param <file-name>           (non-vpr mode)
+
+    edif:
+        write_edif <file-name>
+
+    json:
+        write_json <file-name>
+
+ERROR: Command syntax error: Unknown option or option in arguments.
+> synth_ice40 -abc2 -top FEATURE_COMB_TOP
+>             ^

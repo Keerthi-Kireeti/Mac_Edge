@@ -1,0 +1,3 @@
+VCD info: dumpfile simulation/phase4_stream_activity.vcd opened for output.
+PHASE4 STREAM ACTIVITY TEST COMPLETE
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\phase4_stream_activity_tb.v:99: $finish called at 5310000 (1ps)

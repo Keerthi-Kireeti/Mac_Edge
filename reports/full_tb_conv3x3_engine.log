@@ -1,0 +1,5 @@
+VCD info: dumpfile simulation/conv3x3.vcd opened for output.
+TEST 1 PASSED: Exact convolution = 45
+TEST 2 PASSED: Approximate convolution = 40
+CONVOLUTION ENGINE VERIFICATION COMPLETED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_conv3x3_engine.v:92: $finish called at 256000 (1ps)

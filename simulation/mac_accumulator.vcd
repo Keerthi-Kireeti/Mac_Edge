@@ -1,0 +1,164 @@
+$date
+	Fri Dec 11 09:55:47 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_mac_accumulator $end
+$var wire 32 ! accumulator [31:0] $end
+$var reg 1 " accumulate $end
+$var reg 1 # clear $end
+$var reg 1 $ clk $end
+$var reg 2 % mode [1:0] $end
+$var reg 1 & reset $end
+$var reg 8 ' w [7:0] $end
+$var reg 8 ( x [7:0] $end
+$scope module dut $end
+$var wire 1 " accumulate $end
+$var wire 1 # clear $end
+$var wire 1 $ clk $end
+$var wire 2 ) mode [1:0] $end
+$var wire 1 & reset $end
+$var wire 8 * w [7:0] $end
+$var wire 8 + x [7:0] $end
+$var wire 33 , mac_output_bus [32:0] $end
+$var wire 37 - mac_input_bus [36:0] $end
+$var reg 32 . accumulator [31:0] $end
+$scope module mac_inst $end
+$var wire 37 / input_bus [36:0] $end
+$var wire 2 0 mode [1:0] $end
+$var wire 3 1 features [2:0] $end
+$var wire 8 2 X [7:0] $end
+$var wire 8 3 W [7:0] $end
+$var wire 16 4 B [15:0] $end
+$var reg 16 5 approx_product [15:0] $end
+$var reg 32 6 mac_result [31:0] $end
+$var reg 33 7 output_bus [32:0] $end
+$var reg 16 8 product [15:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx 8
+b0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7
+bx 6
+bx 5
+b0 4
+bx 3
+bx 2
+b0 1
+bx 0
+bx0000000000000000xx000 /
+bx .
+bx0000000000000000xx000 -
+b0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ,
+bx +
+bx *
+bx )
+bx (
+bx '
+1&
+bx %
+0$
+0#
+0"
+bx !
+$end
+#5000
+b0 !
+b0 .
+1$
+#10000
+b1111 ,
+b1111 7
+b1111 6
+b1111 5
+b1111 8
+b101 2
+b11 3
+b0 0
+b10100000011000000000000000000000 -
+b10100000011000000000000000000000 /
+0$
+1"
+b0 %
+b0 )
+b11 '
+b11 *
+b101 (
+b101 +
+0&
+#15000
+b1111 !
+b1111 .
+1$
+#20000
+b1000 ,
+b1000 7
+b1000 6
+b1000 5
+b1000 8
+b10 2
+b100 3
+b1000000100000000000000000000000 -
+b1000000100000000000000000000000 /
+0$
+b100 '
+b100 *
+b10 (
+b10 +
+#25000
+b10111 !
+b10111 .
+1$
+#30000
+0$
+0"
+#31000
+1#
+#35000
+b0 !
+b0 .
+1$
+#40000
+0$
+#41000
+b1110 ,
+b1110 7
+b1110 6
+b1110 5
+b1111 8
+b101 2
+b11 3
+b1 0
+b10100000011000000000000000001000 -
+b10100000011000000000000000001000 /
+1"
+b1 %
+b1 )
+b11 '
+b11 *
+b101 (
+b101 +
+0#
+#45000
+b1110 !
+b1110 .
+1$
+#50000
+0$
+#51000
+0"
+#55000
+1$
+#60000
+0$
+#62000

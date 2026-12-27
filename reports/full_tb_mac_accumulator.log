@@ -1,0 +1,5 @@
+VCD info: dumpfile simulation/mac_accumulator.vcd opened for output.
+TEST 1 PASSED: Accumulator = 23
+TEST 2 PASSED: Approximate result = 14
+ACCUMULATOR VERIFICATION COMPLETED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_mac_accumulator.v:82: $finish called at 62000 (1ps)

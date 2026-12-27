@@ -1,0 +1,4 @@
+Warning: Replacing memory \conv_v4 with list of registers. See rtl/ai_inference_controller.v:231
+Warning: Replacing memory \conv_v3 with list of registers. See rtl/ai_inference_controller.v:220
+Warning: Replacing memory \conv_v2 with list of registers. See rtl/ai_inference_controller.v:209
+Warning: Replacing memory \conv_v1 with list of registers. See rtl/ai_inference_controller.v:198

@@ -1,0 +1,22 @@
+VCD info: dumpfile simulation/two_filter_maxpool.vcd opened for output.
+------------------------------------------
+TWO-FILTER CONVOLUTION + MAXPOOL TEST
+------------------------------------------
+TEST 1 PASSED: 196 windows per filter
+TEST 2 PASSED: Filter 1 first pooled value = 0
+TEST 3 PASSED: Filter 2 first pooled value = 0
+TEST 4 PASSED: Filter 1 middle pooled value = 72
+TEST 5 PASSED: Filter 2 middle pooled value = 144
+TEST 6 PASSED: Filter 1 last pooled value = 990
+TEST 7 PASSED: Filter 2 last pooled value = 1980
+TEST 8 PASSED: All 49 pooled outputs scale correctly
+------------------------------------------
+INPUT IMAGE = 16 x 16
+CONV FEATURE MAPS = 14 x 14 EACH
+POOLED FEATURE MAPS = 7 x 7 EACH
+TOTAL FILTERS = 2
+TOTAL POOLED VALUES = 98
+TOTAL ERRORS = 0
+------------------------------------------
+TWO-FILTER MAXPOOL INTEGRATION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_two_filter_maxpool.v:197: $finish called at 55025000 (1ps)

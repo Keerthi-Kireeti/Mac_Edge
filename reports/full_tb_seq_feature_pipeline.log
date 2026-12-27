@@ -1,0 +1,21 @@
+VCD info: dumpfile simulation/seq_feature_pipeline.vcd opened for output.
+------------------------------------------
+SEQUENTIAL FEATURE EXTRACTION TEST
+------------------------------------------
+TEST 1 PASSED: Sequential extraction completed
+TEST 2 PASSED: Both sums match reference
+TEST 3 PASSED: Maximum values match
+TEST 4 PASSED: Minimum values match
+TEST 5 PASSED: Averages match
+TEST 6 PASSED: Actual pipeline values verified
+TEST 7 PASSED: Feature scaling verified
+------------------------------------------
+SEQUENTIAL FEATURE RESULTS
+------------------------------------------
+FILTER 1: SUM=14112 MAX=990 MIN=0 AVG=288
+FILTER 2: SUM=28224 MAX=1980 MIN=0 AVG=576
+------------------------------------------
+TOTAL ERRORS = 0
+------------------------------------------
+SEQUENTIAL FEATURE EXTRACTION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_seq_feature_pipeline.v:283: $finish called at 56026000 (1ps)

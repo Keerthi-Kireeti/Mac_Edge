@@ -1,0 +1,18 @@
+VCD info: dumpfile simulation/two_filter_conv.vcd opened for output.
+--------------------------------------
+TWO-FILTER CONVOLUTION VERIFICATION
+--------------------------------------
+TEST 1 PASSED: Filter 2 processed 196 windows
+TEST 2 PASSED: Filter 1 first value = 0
+TEST 3 PASSED: Filter 1 last value = 990
+TEST 4 PASSED: Filter 2 last value = 1980
+TEST 5 PASSED: Filter 2 middle value = 144
+TEST 6 PASSED: All 196 outputs scale correctly
+--------------------------------------
+FEATURE MAP 1 = 14 x 14
+FEATURE MAP 2 = 14 x 14
+TOTAL FILTERS = 2
+TOTAL ERRORS = 0
+--------------------------------------
+TWO-FILTER CONVOLUTION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_two_filter_conv.v:154: $finish called at 55025000 (1ps)

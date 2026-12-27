@@ -1,0 +1,149 @@
+{
+  "dataset": "MNIST",
+  "dataset_license": "CC BY-SA 3.0",
+  "dataset_source": "https://yann.lecun.com/exdb/mnist/",
+  "preprocessing": "ToTensor, quantized to uint8 with input scale and zero point below",
+  "split": {
+    "train": 50000,
+    "validation": 10000,
+    "test": 10000
+  },
+  "training": {
+    "seed": 20261208,
+    "epochs": 2,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "CrossEntropyLoss"
+  },
+  "accuracy": {
+    "float_train": 0.94524,
+    "float_validation": 0.9409,
+    "float_test": 0.9452,
+    "quantized_validation": 0.9394,
+    "quantized_test": 0.9446
+  },
+  "model": {
+    "name": "TinyMNIST",
+    "input_shape": [
+      1,
+      28,
+      28
+    ],
+    "conv": {
+      "in_channels": 1,
+      "out_channels": 8,
+      "kernel": 3,
+      "bias": true
+    },
+    "relu": true,
+    "pool": {
+      "kernel": 2,
+      "stride": 2,
+      "type": "max"
+    },
+    "flatten": [
+      8,
+      13,
+      13
+    ],
+    "fc": {
+      "in_features": 1352,
+      "out_features": 10,
+      "bias": true
+    },
+    "parameters": 13610,
+    "macs_per_image": 62192
+  },
+  "quantization": {
+    "method": "post-training static quantization (FBGEMM), integer Q31 hardware requantization",
+    "weight_dtype": "signed int8, per-output-channel symmetric",
+    "activation_dtype": "uint8, asymmetric per tensor",
+    "accumulator_dtype": "signed int32 (RTL holds an extended signed accumulator)",
+    "requantization": "round((accumulator * multiplier + 1073741824) / 2147483648), then add output zero point and saturate",
+    "rounding_ties": "toward positive infinity",
+    "input_scale": 0.007870171219110489,
+    "input_zero_point": 0,
+    "conv_scale": 0.015133637934923172,
+    "conv_zero_point": 0,
+    "conv_weight_scales": [
+      0.0030585862696170807,
+      0.004038134589791298,
+      0.001979403430595994,
+      0.007942085154354572,
+      0.0038197145331650972,
+      0.003568920074030757,
+      0.0037659062072634697,
+      0.0033424682915210724
+    ],
+    "conv_bias_scales": [
+      2.4071597630306862e-05,
+      3.178081062747001e-05,
+      1.5578243910485158e-05,
+      6.250557000152604e-05,
+      3.0061807384134005e-05,
+      2.808801204994254e-05,
+      2.96383266462745e-05,
+      2.630579774871855e-05
+    ],
+    "conv_requant_multiplier_q31": [
+      3415792,
+      4509740,
+      2210574,
+      8869625,
+      4265811,
+      3985727,
+      4205719,
+      3732828
+    ],
+    "conv_zero_point_applied_before_relu": 0,
+    "fc_scale": 0.30937811732292175,
+    "fc_zero_point": 94,
+    "fc_weight_scales": [
+      0.0028811038937419653,
+      0.0036720274947583675,
+      0.0035825222730636597,
+      0.003891125088557601,
+      0.003754775272682309,
+      0.005010769236832857,
+      0.0037281052209436893,
+      0.003572931047528982,
+      0.0035051428712904453,
+      0.0046692597679793835
+    ],
+    "fc_bias_scales": [
+      4.3601583180788266e-05,
+      5.557113459275613e-05,
+      5.421659497434339e-05,
+      5.88868782497266e-05,
+      5.682340950377649e-05,
+      7.583116740567976e-05,
+      5.641979459705855e-05,
+      5.407144483974939e-05,
+      5.304556312428661e-05,
+      7.066288675270337e-05
+    ],
+    "fc_requant_multiplier_q31_per_class": [
+      302651,
+      385735,
+      376333,
+      408751,
+      394428,
+      526366,
+      391626,
+      375326,
+      368205,
+      490492
+    ],
+    "bias_dtype": "signed int32, quantized with input_scale * per-channel weight_scale",
+    "fc_output_saturation": "uint8 [0,255]"
+  },
+  "memory_files": {
+    "conv_weights": "weights [out_channel][kernel_row][kernel_col], signed int8 hex",
+    "conv_bias": "per-channel int32 two's-complement hex",
+    "conv_requant": "per-channel Q31 multiplier, signed int32 hex",
+    "fc_weights": "weights [class][feature], signed int8 hex",
+    "fc_bias": "per-class int32 two's-complement hex",
+    "fc_requant": "per-class signed int32 Q31 multiplier hex"
+  }
+}

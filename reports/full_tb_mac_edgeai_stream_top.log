@@ -1,0 +1,24 @@
+TRACE conv=10 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=20 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=30 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=40 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=50 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=60 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=70 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=80 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=90 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=100 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=110 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=120 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=130 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=140 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=150 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=160 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=170 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=180 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+TRACE conv=190 line_pending=1 line_done=0 pool_input_ready=1 conv_state=1
+STREAM ref sums: 14112 28224  dut: 14112 28224
+STREAM ref extrema: 990/0 1980/0
+STREAM ref averages: 288 576  dut: 288 576
+MAC EDGEAI STREAM TOP TEST PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_mac_edgeai_stream_top.v:149: $finish called at 55030000 (1ps)

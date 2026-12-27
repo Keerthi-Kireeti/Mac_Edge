@@ -1,0 +1,19 @@
+VCD info: dumpfile simulation/feature_extraction.vcd opened for output.
+TEST 1 PASSED: Filter 1 sum = 1225
+TEST 2 PASSED: Filter 2 sum = -1225
+TEST 3 PASSED: Filter 1 max/min
+TEST 4 PASSED: Filter 2 max/min
+TEST 5 PASSED: Signed averages
+TEST 6 PASSED: Mixed signed sums
+TEST 7 PASSED: Mixed maximum values
+TEST 8 PASSED: Mixed minimum values
+TEST 9 PASSED: Mixed integer averages
+--------------------------------------
+FEATURE EXTRACTION VERIFICATION
+INPUT VALUES PER FILTER = 49
+FEATURES PER FILTER = 4
+TOTAL EXTRACTED FEATURES = 8
+TOTAL ERRORS = 0
+--------------------------------------
+FEATURE EXTRACTION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_feature_extraction.v:179: $finish called at 20000 (1ps)

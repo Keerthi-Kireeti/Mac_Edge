@@ -1,0 +1,53 @@
+{
+   "creator": "Yosys 0.71+211 (git sha1 bc7e35f27, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\MAC_EDGEAI_INFERENCE_TOP": {
+         "num_wires":         3785,
+         "num_wire_bits":     11155,
+         "num_pub_wires":     3785,
+         "num_pub_wire_bits": 11155,
+         "num_ports":         9,
+         "num_port_bits":     20,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         7346,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 9,
+            "SB_CARRY": 662,
+            "SB_DFF": 61,
+            "SB_DFFE": 297,
+            "SB_DFFESR": 558,
+            "SB_DFFSR": 4,
+            "SB_LUT4": 5722,
+            "SB_RAM40_4K": 33
+         }
+      }
+   },
+      "design": {
+         "num_wires":         3785,
+         "num_wire_bits":     11155,
+         "num_pub_wires":     3785,
+         "num_pub_wire_bits": 11155,
+         "num_ports":         9,
+         "num_port_bits":     20,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         7346,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 9,
+            "SB_CARRY": 662,
+            "SB_DFF": 61,
+            "SB_DFFE": 297,
+            "SB_DFFESR": 558,
+            "SB_DFFSR": 4,
+            "SB_LUT4": 5722,
+            "SB_RAM40_4K": 33
+         }
+      }
+}
+

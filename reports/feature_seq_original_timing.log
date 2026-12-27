@@ -1,0 +1,44 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     3473 LCs used as LUT4 only
+Info:      113 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     3404 LCs used as DFF only
+Info: Packing carries..
+Info:      105 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:       63 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 3517)
+Info: promoting reset$SB_IO_IN [reset] (fanout 376)
+Info: promoting done_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_I3_O [cen] (fanout 134)
+Info: promoting done_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_I3_1_O [cen] (fanout 134)
+Info: promoting done_SB_LUT4_I1_I3_SB_LUT4_O_I2_SB_LUT4_I2_O [cen] (fanout 102)
+Info: Constraining chains...
+Info:       40 LCs used to legalise carry chains.
+Info: Checksum: 0xc2dec429
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:    7074/   7680    92%
+Info: 	        ICESTORM_RAM:       0/     32     0%
+Info: 	               SB_IO:      76/    206    36%
+Info: 	               SB_GB:       5/      8    62%
+Info: 	        ICESTORM_PLL:       0/      2     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 6672 cells, random placement wirelen = 161232.
+Info:     at initial placer iter 0, wirelen = 2464
+Info:     at initial placer iter 1, wirelen = 2285
+Info:     at initial placer iter 2, wirelen = 2205
+Info:     at initial placer iter 3, wirelen = 2282
+Info: Running main analytical placer, max placement attempts per cell = 6399253.
+ERROR: Unable to find legal placement for all cells, design is probably at utilisation limit.
+1 warning, 1 error

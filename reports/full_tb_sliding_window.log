@@ -1,0 +1,9 @@
+VCD info: dumpfile simulation/sliding_window.vcd opened for output.
+FIRST WINDOW PASSED
+LAST WINDOW PASSED
+--------------------------------
+TOTAL WINDOWS = 196
+TOTAL ERRORS  = 0
+SLIDING WINDOW TEST PASSED
+--------------------------------
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_sliding_window.v:123: $finish called at 2006000 (1ps)

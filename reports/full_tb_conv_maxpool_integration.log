@@ -1,0 +1,16 @@
+VCD info: dumpfile simulation/conv_maxpool_integration.vcd opened for output.
+--------------------------------------
+CONVOLUTION + MAXPOOL INTEGRATION
+--------------------------------------
+TEST 1 PASSED: 196 windows processed
+TEST 2 PASSED: First pooled value = 0
+TEST 3 PASSED: Middle pooled value = 72
+TEST 4 PASSED: Last pooled value = 990
+--------------------------------------
+INPUT FEATURE MAP  = 14 x 14
+OUTPUT FEATURE MAP = 7 x 7
+TOTAL POOLING BLOCKS = 49
+TOTAL ERRORS = 0
+--------------------------------------
+CONVOLUTION + MAXPOOL INTEGRATION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_conv_maxpool_integration.v:126: $finish called at 27515000 (1ps)

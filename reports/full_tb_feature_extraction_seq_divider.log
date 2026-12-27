@@ -1,0 +1,11 @@
+VCD info: dumpfile simulation/feature_extraction_seq_divider.vcd opened for output.
+PASS: positive non-multiple: 50 / 49 = 1
+PASS: negative non-multiple: -50 / 49 = -1
+PASS: signed maximum and minimum
+PASS: 38-bit sum handles 49 times INT32_MIN
+PASS: average preserves INT32_MIN exactly
+PASS: extrema handle INT32_MIN
+-----------------------------------------
+DIVIDER TESTS COMPLETE: errors=0
+ITERATIVE DIVIDER TEST PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_feature_extraction_seq_divider.v:110: $finish called at 3580000 (1ps)

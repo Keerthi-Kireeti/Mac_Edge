@@ -1,0 +1,6 @@
+Original:  sum1=-50 avg1=-1 max1=0 min1=-50
+Iterative: sum1=-50 avg1=-1 max1=0 min1=-50
+Original:  sum2=50 avg2=1 max2=50 min2=0
+Iterative: sum2=50 avg2=1 max2=50 min2=0
+STREAMING FEATURE EXTRACTION TEST PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_feature_extraction_stream.v:146: $finish called at 1780000 (1ps)

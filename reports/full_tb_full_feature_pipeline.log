@@ -1,0 +1,32 @@
+VCD info: dumpfile simulation/full_feature_pipeline.vcd opened for output.
+------------------------------------------
+FULL FEATURE PIPELINE VERIFICATION
+------------------------------------------
+TEST 1 PASSED: Both convolution passes completed
+TEST 2 PASSED: Filter 1 sum = 14112
+TEST 3 PASSED: Filter 2 sum = 28224
+TEST 4 PASSED: Maximum values verified
+TEST 5 PASSED: Minimum values verified
+TEST 6 PASSED: Average values verified
+TEST 7 PASSED: Feature scaling verified
+TEST 8 PASSED: All 49 pooled values verified
+------------------------------------------
+EXTRACTED FEATURE VALUES
+------------------------------------------
+FILTER 1:
+SUM     = 14112
+MAXIMUM = 990
+MINIMUM = 0
+AVERAGE = 288
+------------------------------------------
+FILTER 2:
+SUM     = 28224
+MAXIMUM = 1980
+MINIMUM = 0
+AVERAGE = 576
+------------------------------------------
+TOTAL EXTRACTED FEATURES = 8
+TOTAL ERRORS = 0
+------------------------------------------
+FULL FEATURE PIPELINE PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_full_feature_pipeline.v:268: $finish called at 55025000 (1ps)

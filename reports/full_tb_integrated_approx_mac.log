@@ -1,0 +1,15 @@
+VCD info: dumpfile simulation/mac_waveform.vcd opened for output.
+Test 1: Result = 16, Feature = 1
+TEST 1 PASSED
+Test 2: Result = 17
+TEST 2 PASSED
+Test 3: Result = 14
+TEST 3 PASSED
+Test 4: Result = 10
+TEST 4 PASSED
+Test 5: Result = -13
+TEST 5 PASSED
+--------------------------------
+MAC VERIFICATION COMPLETED
+--------------------------------
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_integrated_approx_mac.v:81: $finish called at 50000 (1ps)

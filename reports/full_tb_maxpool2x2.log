@@ -1,0 +1,9 @@
+TEST 1 PASSED
+TEST 2 PASSED
+TEST 3 PASSED
+TEST 4 PASSED
+-----------------------------
+TOTAL ERRORS = 0
+MAXPOOL TEST PASSED
+-----------------------------
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_maxpool2x2.v:91: $finish called at 40000 (1ps)

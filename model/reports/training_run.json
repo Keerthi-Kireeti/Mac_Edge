@@ -1,0 +1,34 @@
+{
+  "seed": 20261208,
+  "epochs": 2,
+  "batch_size": 64,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "loss": "CrossEntropyLoss",
+  "split": {
+    "train": 50000,
+    "validation": 10000,
+    "test": 10000
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4315372518587112,
+      "train_accuracy": 0.92844,
+      "validation_accuracy": 0.9273
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2222264014339447,
+      "train_accuracy": 0.94524,
+      "validation_accuracy": 0.9409
+    }
+  ],
+  "accuracy": {
+    "float_train": 0.94524,
+    "float_validation": 0.9409,
+    "float_test": 0.9452,
+    "quantized_validation": 0.9394,
+    "quantized_test": 0.9446
+  }
+}

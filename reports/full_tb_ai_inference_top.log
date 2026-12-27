@@ -1,0 +1,7 @@
+AI INFERENCE TOP mode=0 predicted=7
+AI INFERENCE LATENCY ns=826570000 cycles=82657
+AI INFERENCE TOP mode=1 predicted=7
+AI INFERENCE TOP mode=2 predicted=7
+AI INFERENCE TOP mode=3 predicted=7
+AI INFERENCE TOP TEST PASSED: four precision modes match integer reference
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_ai_inference_top.v:120: $finish called at 3337760000 (1ps)

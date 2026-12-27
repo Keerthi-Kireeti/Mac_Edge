@@ -1,0 +1,7 @@
+TRACE randomized transaction=0 digest=00000e9a
+TRACE randomized transaction=1 digest=00000ec5
+TRACE randomized transaction=2 digest=00000e65
+TRACE randomized transaction=3 digest=00000e74
+TRACE randomized transaction=4 digest=0000073b
+PHASE8 RANDOMIZED REGRESSION PASSED
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\phase8_regression_tb.v:85: $finish called at 223910000 (1ps)

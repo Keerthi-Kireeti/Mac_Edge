@@ -1,0 +1,10 @@
+TEST 1 PASSED: First pooled value
+TEST 2 PASSED: Last pooled value
+TEST 3 PASSED: Signed max pooling
+--------------------------------
+POOLED FEATURE MAP = 7 x 7
+TOTAL POOLING BLOCKS = 49
+TOTAL ERRORS = 0
+MAXPOOL MAP TEST PASSED
+--------------------------------
+C:\Users\keert\Documents\MAC_EdgeAI\testbench\tb_maxpool2x2_map.v:74: $finish called at 20000 (1ps)
